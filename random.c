@@ -381,6 +381,8 @@ int f, n;
 					num = ch - '0';
 				} else if (ch >= 'A' && ch <= 'F') {
 					num = ch - 'A' + 10;
+				} else if (ch >= 'a' && ch <= 'f') {
+					num = ch - 'a' + 10;
 				} else {
 					is_quoted = FALSE;
 				}
@@ -389,6 +391,8 @@ int f, n;
 					num = num * 16 + ch - '0';
 				} else if (ch >= 'A' && ch <= 'F') {
 					num = num * 16 + ch - 'A' + 10;
+				} else if (ch >= 'a' && ch <= 'f') {
+					num = num * 16 + ch - 'a' + 10;
 				} else {
 					is_quoted = FALSE;
 				}

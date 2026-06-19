@@ -158,6 +158,7 @@ CONSTA char *inname;
 					i++;
 				if (j < (int) sizeof(sym))
 					sym[j] = '\0';
+				sym[ sizeof(sym) - 1 ] = '\0';
 				value = getenv(sym);
 				if (value == NULL)
 					value = "";
@@ -268,7 +269,7 @@ int getstat;
 #endif
 
 	ffd = open(fn, O_RDONLY);
-	if (getstat && fstat(ffd, &s) == 0) {
+	if (getstat && ffd >= 0 && fstat(ffd, &s) == 0) {
 		curbp->b_fmode = s.st_mode;
 #if	VMS
 		curbp->b_fab_rfm = s.st_fab_rfm;
@@ -684,7 +685,7 @@ int ffgetline()
 #endif
 
 #if	ST520
-	if(fline[i-1] == '\r')
+	if(i > 0 && fline[i-1] == '\r')
 		i--;
 #endif
 
