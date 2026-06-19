@@ -592,14 +592,14 @@ int f,n;	/* default flag and numeric repeat count */
 		forwline(TRUE, inc);
 		n -= inc;
 	}
-	curwp->w_doto = 0;	/* to the begining of the line */
+	curwp->w_doto = 0;	/* to the beginning of the line */
 	thisflag &= ~CFCPCN;	/* flag that this resets the goal column */
 	if (did_detab)
 		lchange(WFEDIT); /* yes, we have made at least an edit */
 	return(TRUE);
 }
 
-int entab(f, n)		/* change spaces to tabs where posible */
+int entab(f, n)		/* change spaces to tabs where possible */
 
 int f,n;	/* default flag and numeric repeat count */
 
@@ -680,7 +680,7 @@ int f,n;	/* default flag and numeric repeat count */
 		forwline(TRUE, inc);
 		n -= inc;
 	}
-	curwp->w_doto = 0;	/* to the begining of the line */
+	curwp->w_doto = 0;	/* to the beginning of the line */
 	thisflag &= ~CFCPCN;	/* flag that this resets the goal column */
 	if (did_entab)
 		lchange(WFEDIT); /* yes, we have made at least an edit */
@@ -979,7 +979,7 @@ int c;	/* brace to insert (always { for now) */
 
 {
 	register int ch;	/* last character before input */
-	register int oc;	/* caractere oppose a c */
+	register int oc;	/* matching (opposing) character */
 	register int i, count;
 	register int target;	/* column brace should go after */
 	register LINE *oldlp;
@@ -998,7 +998,7 @@ int c;	/* brace to insert (always { for now) */
 				return(linsert(n, c));
 		}
 
-	/* chercher le caractere oppose correspondant */
+	/* find the corresponding matching character */
 	switch (c) {
 		case '}': oc = '{'; break;
 		case ']': oc = '['; break;
@@ -1312,8 +1312,8 @@ int global;	/* true = global flag,	false = current buffer flag */
 #if	COLOR
 	register int uflag;		/* was modename uppercase?	*/
 #endif
-	char prompt[50];	/* string to prompt user with */
-	char cbuf[NPAT];		/* buffer to recieve mode name into */
+	char prompt[50];		/* string to prompt user with */
+	char cbuf[NPAT];		/* buffer to receive mode name into */
 
 	/* build the proper prompt string */
 	if (global)
@@ -1489,7 +1489,7 @@ int f, n;	/* arguments ignored */
 
 {
 	register int status;
-	char buf[NPAT];		/* buffer to recieve message into */
+	char buf[NPAT];		/* buffer to receive message into */
 
 	UNUSED_ARGS_FN;
 
@@ -1632,7 +1632,7 @@ int ch;	/* fence type to match against */
 	}
 
 	/* if count is zero, we have a match, display the sucker */
-	/* there is a real machine dependant timing problem here we have
+	/* there is a real machine dependent timing problem here we have
 	   yet to solve......... */
 	if (count == 0) {
 		for (i = 0; i < term.t_pause; i++)

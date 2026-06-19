@@ -362,7 +362,7 @@ int ttopen()
 #endif
 
 #if     MSDOS & (((HP150 == 0) & LATTICE) | TURBO | GNUC | ZORTECH)
-	/* kill the ctrl-break interupt */
+	/* kill the ctrl-break interrupt */
 	rg.h.ah = 0x33;		/* control-break check dos call */
 	rg.h.al = 1;		/* set the current state */
 	rg.h.dl = 0;		/* set it OFF */
@@ -556,7 +556,7 @@ int ttclose()
 #if     CPM
 #endif
 #if     MSDOS & (HP150 == 0) & LATTICE
-	/* restore the ctrl-break interupt */
+	/* restore the ctrl-break interrupt */
 	rg.h.ah = 0x33;		/* control-break check dos call */
 	rg.h.al = 1;		/* set the current state */
 	rg.h.dl = 1;		/* set it ON */

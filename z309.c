@@ -15,7 +15,7 @@
 /* set NROW to 25 for 25-line interlaced mode */
 #define NROW    50                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define	NPAUSE	200			/* # times thru update to pause */
 #define BEL     0x07                    /* BEL character.               */
@@ -53,7 +53,7 @@ extern	int	z309kclose();
 extern	VOID	z309fcol();
 extern	VOID	z309bcol();
 
-int	cfcolor = -1;		/* current forground color */
+int	cfcolor = -1;		/* current foreground color */
 int	cbcolor = -1;		/* current background color */
 int	ctrans[] =		/* ansi to z309 color translation table */
 	{0, 4, 2, 6, 1, 5, 3, 7};
@@ -305,7 +305,7 @@ scwrite(row, outstr, forg, bacg)	/* write a line out*/
 
 int row;	/* row of screen to place outstr on */
 char *outstr;	/* string to write out (must be term.t_ncol long) */
-int forg;	/* forground color of string to write */
+int forg;	/* foreground color of string to write */
 int bacg;	/* background color */
 
 {

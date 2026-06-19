@@ -1,4 +1,4 @@
-/*	ESTRUCT:	Structure and preprocesser defined for
+/*	ESTRUCT:	Structure and preprocessor defined for
 			MicroEMACS 3.9
 
 			written by Dave G. Conroy
@@ -178,7 +178,7 @@
 #define TERMCAP 0                       /* Use TERMCAP                  */
 #define	IBMPC	0 			/* IBM-PC CGA/MONO/EGA driver	*/
 #define	DG10	0			/* Data General system/10	*/
-#define	TIPC	0			/* TI Profesional PC driver	*/
+#define	TIPC	0			/* TI Professional PC driver	*/
 #define	Z309	0			/* Zenith 100 PC family	driver	*/
 #define	MAC	0			/* Macintosh			*/
 #define	ATARI	0			/* Atari 520/1040ST screen	*/
@@ -262,7 +262,7 @@
 #define ASCII	1	/* always using ASCII char sequences for now	*/
 #define EBCDIC	0	/* later IBM mainfraim versions will use EBCDIC	*/
 
-/*	System dependant library redefinitions, structures and includes	*/
+/*	System dependent library redefinitions, structures and includes	*/
 
 #define	me_itoa	int_asc
 /* #define	atoi	asc_int */
@@ -698,7 +698,7 @@ typedef struct  WINDOWTAG {
         int     w_force;                /* If NZ, forcing row.          */
         shrt    w_flag;                 /* Flags.                       */
 #if	COLOR
-	shrt	w_fcolor;		/* current forground color	*/
+	shrt	w_fcolor;		/* current foreground color	*/
 	shrt	w_bcolor;		/* current background color	*/
 #endif
         int	w_fcol;			/* first col to display		*/
@@ -760,9 +760,9 @@ typedef struct  BUFFERTAG {
 typedef struct  VIDEOTAG {
 	int	v_flag;			/* Flags */
 #if	COLOR
-	int	v_fcolor;		/* current forground color */
+	int	v_fcolor;		/* current foreground color */
 	int	v_bcolor;		/* current background color */
-	int	v_rfcolor;		/* requested forground color */
+	int	v_rfcolor;		/* requested foreground color */
 	int	v_rbcolor;		/* requested background color */
 #endif
 	char	v_text[V_TEXT_SIZE];	/* Screen data. */
@@ -787,8 +787,8 @@ typedef struct  VIDEOTAG {
 #define	MDEXACT	0x0008			/* Exact matching for searches	*/
 #define	MDVIEW	0x0010			/* read-only buffer		*/
 #define MDOVER	0x0020			/* overwrite mode		*/
-#define MDMAGIC	0x0040			/* regular expresions in search */
-#define	MDCRYPT	0x0080			/* encrytion mode active	*/
+#define MDMAGIC	0x0040			/* regular expressions in search*/
+#define	MDCRYPT	0x0080			/* encryption mode active	*/
 #define	MDASAVE	0x0100			/* auto-save mode		*/
 #define MDBINARY 0x0200			/* fopen in binary mode		*/
 
@@ -855,13 +855,13 @@ typedef struct  {
 	VOID	(*t_rev) PP((int state));/* set reverse video state	*/
 	int	(*t_rez) PP((CONSTA char *res)); /* change screen resolution	*/
 #if	COLOR
-	VOID	(*t_setfor) PP((int color));	/* set forground color	*/
+	VOID	(*t_setfor) PP((int color));	/* set foreground color	*/
 	VOID	(*t_setback) PP((int color));	/* set background color	*/
 #endif
 }	TERM;
 
 /*	TEMPORARY macros for terminal I/O  (to be placed in a machine
-					    dependant place later)	*/
+					    dependent place later)	*/
 
 #define	TTopen		(VOID) (*term.t_open)
 #define	TTclose		(VOID) (*term.t_close)
@@ -897,7 +897,7 @@ typedef struct {
 
 /*	The editor holds deleted text chunks in the KILL buffer. The
 	kill buffer is logically a stream of ascii characters, however
-	due to its unpredicatable size, it gets implemented as a linked
+	due to its unpredictable size, it gets implemented as a linked
 	list of chunks. (The d_ prefix is for "deleted" text, as k_
 	was taken up by the keycode structure)
 */

@@ -77,7 +77,7 @@ int f, n;
 }
 
 /*	Narrow-to-region (^X-<) makes all but the current region in
-	the current buffer invisable and unchangable
+	the current buffer invisible and unchangeable
 */
 
 int narrow(f, n)
@@ -86,7 +86,7 @@ int f, n;
         register int status;	/* return status */
 	BUFFER *bp;		/* buffer being narrowed */
 	WINDOW *wp;		/* windows to fix up pointers in as well */
-	REGION creg;		/* region boundry structure */
+	REGION creg;		/* region boundary structure */
 
 	UNUSED_ARGS_FN;
 
@@ -97,7 +97,7 @@ int f, n;
 		return(FALSE);
 	}
 
-	/* find the boundries of the current region */
+	/* find the boundaries of the current region */
         if ((status=getregion(&creg)) != TRUE)
                 return(status);
         curwp->w_dotp = creg.r_linep;	/* only by full lines please! */

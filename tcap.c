@@ -54,7 +54,7 @@ static VOID tcapparm PP((int n));
 static VOID putpad PP((char *str));
 
 NOSHARE int isansi = 0;		/* has support for ansi colors */
-static	int cfcolor = -1;	/* current forground color */
+static	int cfcolor = -1;	/* current foreground color */
 static	int cbcolor = -1;	/* current background color */
 NOSHARE int usedcolor = 0;	/* true if used a color */
 #endif
@@ -204,7 +204,7 @@ static int tcapopen()
 		isansi = TRUE;
 #endif
 
-	/* Set the terminal size using (by increasing precendence */
+	/* Set the terminal size using (by increasing precedence */
 	/*	tgetnum() values from termcap */
 	/*	LINES and COLUMNS environment variables */
 	/*	winsize ioctl */
@@ -392,7 +392,7 @@ int state;		/* FALSE = normal video, TRUE = reverse video */
 #endif
 
 #if	COLOR
-	/* forground and background already set */
+	/* foreground and background already set */
 	if (usedcolor) return;
 #endif
 	if (state == tcaprv)	return;

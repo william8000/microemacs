@@ -14,7 +14,7 @@
 #define NROW    24                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
 #define	NPAUSE	100			/* # times thru update to pause */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define BEL     0x07                    /* BEL character.               */
 #define ESC     30                      /* DG10 ESC character.          */
@@ -34,7 +34,7 @@ extern	int	dg10cres();
 extern	VOID	dg10fcol();
 extern	VOID	dg10bcol();
 
-int	cfcolor = -1;		/* current forground color */
+int	cfcolor = -1;		/* current foreground color */
 int	cbcolor = -1;		/* current background color */
 int	ctrans[] = {		/* emacs -> DG10 color translation table */
 	0, 4, 2, 6, 1, 5, 3, 7};

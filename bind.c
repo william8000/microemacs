@@ -491,7 +491,7 @@ CONSTA char *sfname;	/* name of startup file (null if default) */
 	return(dofile(fname));
 }
 
-/*	Look up the existance of a file along the normal or PATH
+/*	Look up the existence of a file along the normal or PATH
 	environment variable. Look first in the HOME directory if
 	asked and possible
 */

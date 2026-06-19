@@ -33,7 +33,7 @@
  *	  so we can use <NL> in search/replace strings
  *	- updated version number in mode line to 3.0
  *	12-Jan-86
- *	- Added code to reconize the search/replace functions
+ *	- Added code to recognize the search/replace functions
  *	- Added code to perform search/replace & query functions
  *	14-Jan-86
  *	- moved search logic to separate function in search.c
@@ -126,7 +126,7 @@
  *	  execute emacs.rc (or .emacsrc on UNIX) before initial read in
  *	- changed version number to 3.4
  *	4-mar-86
- *	- changed word delete to be consistant with word move (it gets
+ *	- changed word delete to be consistent with word move (it gets
  *	  rid of the inter word space now) This is configurable with the
  *	  NFWORD symbol in estruct.h
  *	- added B_ACTIVE entry to the buffer table. Let emacs read multiple
@@ -177,19 +177,19 @@
  *	25-apr-86
  *	- added Dana Hoggatt's code to replace Lattice's sick system()
  *	  function. Now we no longer care what the switchar is.
- *	- cleaned up the positioning on several of the spawing commands
+ *	- cleaned up the positioning on several of the spawning commands
  *	26-apr-86
  *	- added an output flush in vttidy(). Unix really appreciates this.
  *	- added filter-buffer (^X#) command to send a buffer through
  *	  a DOS filter
- *	- made automatic CMODE on .c and .h file compilation dependant
+ *	- made automatic CMODE on .c and .h file compilation dependent
  *	  in estruct.h
  *	1-may-86
  *	- optimized some code in update(). It certainly need a lot more.
  *	- added Aztec profiling capabilities. These are conditional on
  *	  the APROF symbol in estruct.h
  *	2-may-86
- *	- added (u)ndo command in query-replace. undoes last repalce.
+ *	- added (u)ndo command in query-replace. undoes last replace.
  *	6-may-86
  *	- re-organized and wrote the update() function in display.c
  *	  Now my color hacks are in the right places and the code can be
@@ -248,7 +248,7 @@
  *	- made some upgrades and fixes for VMS sent in by Guy Streeter
  *	21-may-86
  *	- fixed an Aztec bug in ttgetc by clearing the upper byte
- *	- fixed buf in CMODE with #preprocesser input (bug fix submitted by
+ *	- fixed buf in CMODE with #preprocessor input (bug fix submitted by
  *	  Willis of unknown path)
  *	- added support of alternative startup file ( @<filename> ) in
  *	  the command line
@@ -331,7 +331,7 @@
  *	- changed ifdef's so that color modes are recognized as legal in
  *	  b/w version, and simply do nothing (allowing us to use the same
  *	  script files)
- *	[Released version 3.7 on July 1 to the net and elswhere]
+ *	[Released version 3.7 on July 1 to the net and elsewhere]
  *	2-jul-86
  *	- Changed search string terminator to always be the meta character
  *	  even if it is rebound.
@@ -362,7 +362,7 @@
  *	- split terminal open/close routines into screen and keyboard
  *	  open/close routines
  *	- closed the keyboard during all disk I/O so that OS errors
- *	  can be respoded to correctly (especially on the HP150)
+ *	  can be responded to correctly (especially on the HP150)
  *	- changed version number to 3.7e
  *	31-jul-86
  *	- added label-function-key (unbound) command under symbol FLABEL
@@ -404,12 +404,12 @@
  *	10-oct-86
  *	- removed references to lflick....it just won't work that way.
  *	- removed defines LAT2 and LAT3...the code no longer is Lattice
- *	  version dependant.
+ *	  version dependent.
  *	14-oct-86
  *	- changed spawn so that it will not not pause if executed from
  *	  a command line
  *	15-oct-86
- *	- added argument concatination (+) to the macro parsing
+ *	- added argument concatenation (+) to the macro parsing
  *	- added [] as fence pairs
  *	16-oct-86
  *	- rewrote all macro line parsing routines and rearranged the
@@ -519,7 +519,7 @@
  *	- made fixes to allow recursive macro executions
  *	  (improved speed during macro execution as well)
  *	3-jan-87
- *	- added $FLICKER to control flicker supression
+ *	- added $FLICKER to control flicker suppression
  *	- made spawn commands restricted
  *	- cleaned up lots of unintentional int<->char problems
  *	4-jan-87
@@ -576,7 +576,7 @@
  *	- added auto-save "ASAVE" mode....variables $asave and $acount
  *	  control the frequency of saving and count until next save
  *	- added &and and &or as functions for logical anding and oring
- *	- added string length &LEN, upper and lower case string funtions
+ *	- added string length &LEN, upper and lower case string functions
  *	  &LOWER and &UPPER
  *	27-feb-87
  *	- added $lastkey   last keystroke struck and
@@ -609,7 +609,7 @@
  *	- fixed buffer variables to go from the point to the end of
  *	  line.
  *	28-mar-87
- *	- fixed bugs with 8 bit chars as submited by Jari Salminen
+ *	- fixed bugs with 8 bit chars as submitted by Jari Salminen
  *	- replace AZTEC/MSDOS agetc() with a1getc() which won't strip
  *	  the high order bit
  *	30-mar-87
@@ -634,7 +634,7 @@
  *	- added John Gamble's modified search.c. The code has cut apx
  *	  200-300 bytes off the executable.
  *	- added the &RND function to generate a random integer between
- *	  1 and its arguments value. Also $SEED is availible as the
+ *	  1 and its arguments value. Also $SEED is available as the
  *	  random number seed.
  *	- changed the -k command line switch so if there is no argument,
  *	  it will prompt for one when the file is read
@@ -669,7 +669,7 @@
  *	30-may-87
  *	- forced all windows to redraw on a width change
  *	2-jun-87
- *	- forced clear-message-line to overide $discmd
+ *	- forced clear-message-line to override $discmd
  *	- added mlforce() routine and call it in clear-message-line,
  *	  write-message and when $debug is TRUE
  *	- recoded the startup sequence in main()....Much Better...
@@ -689,7 +689,7 @@
  *	18-jun-87
  *	- added &sindex <str1> <str2> function which searches for string 2
  *	  within string 1
- *	[released verion 3.8o internally]
+ *	[released version 3.8o internally]
  *	19-jun-87
  *	- added $cmode and $gmode to return and set the mode of the
  *	  current buffer and the global mode
@@ -707,8 +707,8 @@
  *	  getting rid of a lot of junk and making the result smaller
  *	  than it started.....(yea!)
  *	- added $tpause to control the fence flashing time in CMODE.
- *	  The value is machine dependant, but you can multiply the
- *	  original in macros to stay machine independant. (as
+ *	  The value is machine dependent, but you can multiply the
+ *	  original in macros to stay machine independent. (as
  *	  suggested by Baron O.A. Grey)
  *	- added hook to execute M-FNR (null) during a file read, after
  *	  the name is set and right before the file is read. Took out
@@ -746,7 +746,7 @@
  *	  move the cursor to the end of the line and then fail.
  *	10-jul-87
  *	- added a number of fixes and optimizations along with the rest
- *	  of the TURBO-C support as submited by John Maline
+ *	  of the TURBO-C support as submitted by John Maline
  *	13-jun-87
  *	- caused dobuf() to copy lastflag to thisflag so the first
  *	  command executed will inherit the lastflag from the command
@@ -757,7 +757,7 @@
  *	  list in epath.h
  *	14-jul-87
  *	- added some fixes for VMS along with support for the SMG
- *	  screen package as submited by Curtis Smith
+ *	  screen package as submitted by Curtis Smith
  *	15-jul-87
  *	- fixed M-^H (delete-previous-word) so it can delete the first
  *	  word in a file....I think there may be more of this kind of thing
@@ -1018,7 +1018,7 @@ char    *argv[];
 					}
 					break;
 				case 'i':	/* -i<var> <value> */
-				case 'I':	/* set inital value for var */
+				case 'I':	/* set initial value for var */
 					bytecopy(vname, &argv[carg][2], NVSIZE);
 					findvar(vname, &vd, NVSIZE + 1);
 					++carg;
@@ -1104,7 +1104,7 @@ char    *argv[];
 				firstfile = FALSE;
 			}
 
-			/* set the modes appropriatly */
+			/* set the modes appropriately */
 			if (viewflag)
 				bp->b_mode |= MDVIEW;
 #if	CRYPT
@@ -1361,7 +1361,7 @@ CONSTA char *bname;
         wp->w_marko = 0;
         wp->w_toprow = 0;
 #if	COLOR
-	/* initalize colors to global defaults */
+	/* initialize colors to global defaults */
 	wp->w_fcolor = (shrt) gfcolor;
 	wp->w_bcolor = (shrt) gbcolor;
 #endif
@@ -1421,7 +1421,7 @@ int c, f, n;
 
 		/* if we are in overwrite mode, not at eol,
 		   and next char is not a tab or we are at a tab stop,
-		   delete a char forword			*/
+		   delete a char forward			*/
 		if (curwp->w_bufp->b_mode & MDOVER &&
 		    curwp->w_doto < curwp->w_dotp->l_used &&
 			(lgetc(curwp->w_dotp, curwp->w_doto) != '\t' ||

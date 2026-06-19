@@ -97,7 +97,7 @@ int f, n;	/* default flag and numeric argument */
 
 /*
  * This command makes the previous window (previous => up the screen) the
- * current window. There arn't any errors, although the command does not do a
+ * current window. There aren't any errors, although the command does not do a
  * lot if there is 1 window.
  */
 int prevwind(f, n)
@@ -196,7 +196,7 @@ int f, n;
  * This command makes the current window the only window on the screen. Bound
  * to "C-X 1". Try to set the framing so that "." does not have to move on the
  * display. Some care has to be taken to keep the values of dot and mark in
- * the buffer structures right if the distruction of a window makes a buffer
+ * the buffer structures right if the destruction of a window makes a buffer
  * become undisplayed.
  */
 int onlywind(f, n)
@@ -253,7 +253,7 @@ int delwind(f, n)
 int f, n;	/* arguments are ignored for this command */
 
 {
-	register WINDOW *wp;	/* window to recieve deleted space */
+	register WINDOW *wp;	/* window to receive deleted space */
 	register WINDOW *lwp;	/* ptr window before curwp */
 	register int target;	/* target line to search for */
         LINE   *lp;
@@ -276,7 +276,7 @@ int f, n;	/* arguments are ignored for this command */
 		wp = wp->w_wndp;
 	}
 
-	/* find recieving window and give up our space */
+	/* find receiving window and give up our space */
 	wp = wheadp;
 	if (curwp->w_toprow == 0) {
 		/* find the next window down */

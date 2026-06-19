@@ -122,7 +122,7 @@ extern int bindtokey PP((int f, int n));	/* bind a function to a key	*/
 extern int unbindkey PP((int f, int n));	/* unbind a key's function	*/
 extern int desbind PP((int f, int n));		/* describe bindings		*/
 #if APROP
-extern int apro PP((int f, int n));		/* apropos fuction		*/
+extern int apro PP((int f, int n));		/* apropos function		*/
 extern int buildlist PP((int type, CONSTA char *mstring));
 #endif
 extern int startup PP((CONSTA char *sfname));
@@ -145,7 +145,7 @@ extern int strcompare PP((CONSTA char *a, CONSTA char *b, int len));
 extern BUFFER *getdefb PP((void));
 extern int usebuffer PP((int f, int n));	/* Switch a window to a buffer  */
 extern int nextbuffer PP((int f, int n));	/* switch to the next buffer	*/
-extern int prevbuffer PP((int f, int n));	/* switch to the prev bufffer	*/
+extern int prevbuffer PP((int f, int n));	/* switch to the prev buffer	*/
 extern int swbuffer PP((BUFFER *bp));
 extern int killbuffer PP((int f, int n));	/* Make a buffer go away.       */
 extern int PASCAL NEAR popbuffer PP((int f, int n)); /* pop-up a buffer		*/
@@ -671,7 +671,7 @@ NOSHARE int	execlevel = 0;		/* execution IF level		*/
 NOSHARE int	eolexist = TRUE;	/* does clear to EOL exist	*/
 NOSHARE int	revexist = FALSE;	/* does reverse video exist?	*/
 NOSHARE int	isvt100 = FALSE;	/* vt100 compatible		*/
-NOSHARE int	flickcode = FALSE;	/* do flicker supression?	*/
+NOSHARE int	flickcode = FALSE;	/* do flicker suppression?	*/
 CONST char FAR	*modename[] = {		/* name of modes		*/
 	"WRAP", "CMODE", "SPELL", "EXACT", "VIEW", "OVER",
 	"MAGIC", "CRYPT", "ASAVE", "BINARY"};
@@ -732,10 +732,10 @@ NOSHARE short	*kbdend = &kbdm[0];	/* ptr to end of the keyboard	*/
 NOSHARE int	kbdmode = STOP;		/* current keyboard macro mode	*/
 NOSHARE int	kbdrep = 0;		/* number of repetitions	*/
 NOSHARE int	restflag = FALSE;	/* restricted use?		*/
-NOSHARE int	lastkey = 0;		/* last keystoke		*/
+NOSHARE int	lastkey = 0;		/* last keystroke		*/
 NOSHARE int	seed = 0;		/* random number seed		*/
 NOSHARE long	envram = 0L;	/* # of bytes current in use by malloc */
-NOSHARE int	macbug = FALSE;		/* macro debuging flag		*/
+NOSHARE int	macbug = FALSE;		/* macro debugging flag		*/
 CONST char FAR	*errorm = "ERROR";	/* error literal		*/
 CONST char FAR	*truem = "TRUE";	/* true literal			*/
 CONST char FAR	*falsem = "FALSE";	/* false litereal		*/
@@ -844,7 +844,7 @@ NOSHARE extern	int	execlevel;	/* execution IF level		*/
 NOSHARE extern	int	eolexist;	/* does clear to EOL exist?	*/
 NOSHARE extern	int	revexist;	/* does reverse video exist?	*/
 NOSHARE extern	int	isvt100;	/* vt100 compatible		*/
-NOSHARE extern	int	flickcode;	/* do flicker supression?	*/
+NOSHARE extern	int	flickcode;	/* do flicker suppression?	*/
 extern CONST	char FAR *modename[];	/* text names of modes		*/
 extern CONST	char FAR *modecode;	/* letters to represent modes	*/
 NOSHARE extern	KEYTAB keytab[];	/* key bind to functions table	*/
@@ -903,10 +903,10 @@ NOSHARE extern	short	*kbdend;	/* ptr to end of the keyboard */
 NOSHARE extern	int kbdmode;		/* current keyboard macro mode	*/
 NOSHARE extern	int kbdrep;		/* number of repetitions	*/
 NOSHARE extern	int restflag;		/* restricted use?		*/
-NOSHARE extern	int lastkey;		/* last keystoke		*/
+NOSHARE extern	int lastkey;		/* last keystroke		*/
 NOSHARE extern	int seed;		/* random number seed		*/
 NOSHARE extern	long envram;		/* # of bytes current in use by malloc */
-NOSHARE extern	int	macbug;		/* macro debuging flag		*/
+NOSHARE extern	int	macbug;		/* macro debugging flag		*/
 extern CONST	char FAR *errorm;	/* error literal		*/
 extern CONST	char FAR *truem;	/* true literal			*/
 extern CONST	char FAR *falsem;	/* false litereal		*/

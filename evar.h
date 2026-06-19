@@ -32,7 +32,7 @@ static CONST char FAR *envars[] = {
 	"curcol",		/* current column pos of cursor */
 	"curline",		/* current line in file */
 	"ram",			/* ram in use by malloc */
-	"flicker",		/* flicker supression */
+	"flicker",		/* flicker suppression */
 	"curwidth",		/* current screen width */
 	"cbufname",		/* current buffer name */
 	"cfname",		/* current file name */
@@ -80,13 +80,13 @@ static CONST char FAR *envars[] = {
 	"yankpnt",		/* point placement at yanked/included text */
 	"popflag",		/* pop-up windows active? */
 	"cpopflag",		/* completion pop-up windows active? */
-	"gfcolor",		/* global forground color */
+	"gfcolor",		/* global foreground color */
 	"gbcolor",		/* global background color */
-	"cfcolor",		/* current forground color */
+	"cfcolor",		/* current foreground color */
 	"cbcolor",		/* current background color */
-	"bfcolor",		/* border forground color */
+	"bfcolor",		/* border foreground color */
 	"bbcolor",		/* border background color */
-	"sfcolor",		/* shadow forground color */
+	"sfcolor",		/* shadow foreground color */
 	"sbcolor",		/* shadow background color */
 	"wintitle",		/* window title */
 	"numcols",		/* number of columns on screen */
@@ -99,7 +99,7 @@ static CONST char FAR *envars[] = {
 
 #define	NEVARS	((int)(sizeof(envars) / sizeof(char *)))
 
-/* 	and its preprocesor definitions		*/
+/* 	and its preprocessor definitions		*/
 
 #define	EVFILLCOL	0
 #define	EVPAGELEN	1
@@ -209,12 +209,12 @@ static UFUNC FAR funcs[] = {
 	{ "tru", MONAMIC },	/* Truth of the universe logical test */
 	{ "asc", MONAMIC },	/* char to integer conversion */
 	{ "chr", MONAMIC },	/* integer to char conversion */
-	{ "gtk", NILNAMIC },	/* get 1 charater */
+	{ "gtk", NILNAMIC },	/* get 1 character */
 	{ "rnd", MONAMIC },	/* get a random number */
 	{ "abs", MONAMIC },	/* absolute value of a number */
 	{ "sin", DYNAMIC },	/* find the index of one string in another */
 	{ "env", MONAMIC },	/* retrieve a system environment var */
-	{ "bin", MONAMIC },	/* loopup what function name is bound to a key */
+	{ "bin", MONAMIC },	/* lookup what function name is bound to a key */
 	{ "gtc", NILNAMIC },	/* get 1 emacs command */
 	{ "ban", DYNAMIC },	/* bitwise and */
 	{ "bor", DYNAMIC },	/* bitwise or */
@@ -226,7 +226,7 @@ static UFUNC FAR funcs[] = {
 
 #define	NFUNCS	((int)(sizeof(funcs) / sizeof(UFUNC)))
 
-/* 	and its preprocesor definitions		*/
+/* 	and its preprocessor definitions		*/
 
 #define	UFADD		0
 #define	UFSUB		1

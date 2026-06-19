@@ -1,5 +1,5 @@
 /*	EPATH:	This file contains certain info needed to locate the
-		MicroEMACS files on a system dependant basis.
+		MicroEMACS files on a system dependent basis.
 
 									*/
 

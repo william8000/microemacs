@@ -1,4 +1,4 @@
-/*	EVAL.C:	Expresion evaluation functions for
+/*	EVAL.C:	Expression evaluation functions for
 		MicroEMACS
 
 	written 1986 by Daniel Lawrence				*/
@@ -339,7 +339,7 @@ static CONST char *gtenv(vname)
 CONSTA char *vname;		/* name of environment variable to retrieve */
 
 {
-	register int vnum;	/* ordinal number of var refrenced */
+	register int vnum;	/* ordinal number of var referenced */
 #ifdef NO_PROTOTYPE
 	char *getkill();
 #endif
@@ -523,7 +523,7 @@ char *getkill()		/* return some of the contents of the kill buffer */
 int setvar(f, n)		/* set a variable */
 
 int f;		/* default flag */
-int n;		/* numeric arg (can overide prompted value) */
+int n;		/* numeric arg (can override prompted value) */
 
 {
 	register int status;	/* status return */
@@ -563,7 +563,7 @@ int n;		/* numeric arg (can overide prompted value) */
 	status = svar(&vd, value);
 
 #if	DEBUGM
-	/* if $debug == TRUE, every assignment will echo a statment to
+	/* if $debug == TRUE, every assignment will echo a statement to
 	   that effect here. */
 	
 	if (macbug) {
@@ -581,7 +581,7 @@ int n;		/* numeric arg (can overide prompted value) */
 		bytecopy(&outline[strlen(outline)], value, NSTRING-NVSIZE-20);
 		strcat(outline, ")))");
 
-		/* expand '%' to "%%" so mlwrite wont bitch */
+		/* expand '%' to "%%" so mlwrite won't bitch */
 		makelit(outline, NSTRING);
 
 		/* write out the debug line */
@@ -607,7 +607,7 @@ VDESC *vd;	/* structure to hold type and ptr */
 int size;	/* size of var array */
 
 {
-	register int vnum;	/* subscript in varable arrays */
+	register int vnum;	/* subscript in variable arrays */
 	register int vtype;	/* type to return */
 	char buf[NSTRING];	/* buffer for getval */
 
@@ -616,7 +616,7 @@ int size;	/* size of var array */
 fvar:	vtype = -1;
 	switch (var[0]) {
 
-		case '$': /* check for legal enviromnent var */
+		case '$': /* check for legal environment var */
 			for (vnum = 0; vnum < NEVARS; vnum++)
 				if (!strncmp(&var[1], envars[vnum], NVSIZE-1)) {
 					vtype = TKENV;
@@ -668,7 +668,7 @@ VDESC *var;		/* variable to set */
 CONSTA char *value;	/* value to set to */
 
 {
-	register int vnum;	/* ordinal number of var refrenced */
+	register int vnum;	/* ordinal number of var referenced */
 	register int vtype;	/* type of variable to set */
 	register int status;	/* status return */
 	register char * sp;	/* scratch string pointer */
@@ -880,7 +880,7 @@ CONSTA char *value;	/* value to set to */
 /* atoi and itoa defined to asc_int and int_asc in estruct.h */
 
 /*	asc_int:	ascii string to integer......This is too
-		inconsistant to use the system's	*/
+		inconsistent to use the system's	*/
 
 int asc_int(st)
 
@@ -917,7 +917,7 @@ CONSTA char *st;
 }
 
 /*	int_asc:	integer to ascii string.......... This is too
-			inconsistant to use the system's	*/
+			inconsistent to use the system's	*/
 
 static char *itoan(i, w)
 
@@ -947,7 +947,7 @@ int w;	/* num width */
 		w--;
 	} while (i);
 
-	/* padd */
+	/* pad */
 	while (w-- > 0)
 		*(--sp) = '0';
 
@@ -1204,7 +1204,7 @@ CONSTA char *wclist;	/* list of characters to consider "in a word" */
 }
 
 /*	is_num:	ascii string is integer......This is too
-		inconsistant to use the system's	*/
+		inconsistent to use the system's	*/
  
 static int PASCAL NEAR is_num(st)
  
@@ -1243,7 +1243,7 @@ char *st;
 int dispvar(f, n)		/* display a variable's value */
 
 int f;		/* default flag */
-int n;		/* numeric arg (can overide prompted value) */
+int n;		/* numeric arg (can override prompted value) */
 
 {
 	register int status;	/* status return */
@@ -1279,7 +1279,7 @@ int n;		/* numeric arg (can overide prompted value) */
 	/* and lastly the current value */
 	strcat(outline, fixnull(getval(var,buf)));
 
-	/* expand '%' to "%%" so mlwrite wont bitch */
+	/* expand '%' to "%%" so mlwrite won't bitch */
 	makelit(outline, NSTRING);
 
 	/* write out the result */

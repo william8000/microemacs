@@ -17,7 +17,7 @@
 
 #define NROW    24                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define	NPAUSE	100			/* # times thru update to pause */
 #define BIAS    0x20                    /* Origin 0 coordinate bias.    */
@@ -118,13 +118,13 @@ char *pal;
 }
 
 #if	COLOR
-VOID vt52fcol(color)	/* set the foreground color [NOT IMPLIMENTED] */
+VOID vt52fcol(color)	/* set the foreground color [NOT IMPLEMENTED] */
 int color;
 {
 	UNUSED_ARG(color);
 }
 
-VOID vt52bcol(color)	/* set the background color [NOT IMPLIMENTED] */
+VOID vt52bcol(color)	/* set the background color [NOT IMPLEMENTED] */
 int color;
 {
 	UNUSED_ARG(color);

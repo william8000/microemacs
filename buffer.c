@@ -17,7 +17,7 @@ BUFFER *getdefb() /* get the default buffer for a use or kill */
 
 	/* Find the next buffer which will be the default */
 	bp = curbp->b_bufp;
-	/* cycle through the buffers to find an eligable one */
+	/* cycle through the buffers to find an eligible one */
 	while (bp == NULL || (bp->b_flag & BFINVS)) {
 		if (bp == NULL) bp = bheadp;
 		else bp = bp->b_bufp;
@@ -56,8 +56,8 @@ int nextbuffer(f, n)	/* switch to the next buffer in the buffer list */
 
 int f, n;	/* default flag, numeric argument */
 {
-	register BUFFER *bp;	/* eligable buffer to switch to*/
-	register BUFFER *bbp;	/* eligable buffer to switch to*/
+	register BUFFER *bp;	/* eligible buffer to switch to*/
+	register BUFFER *bbp;	/* eligible buffer to switch to*/
 	int nbuffers;
 
 	/* make sure the arg is legit */
@@ -80,7 +80,7 @@ int f, n;	/* default flag, numeric argument */
 		/* advance to the next buffer */
 		bp = bbp->b_bufp;
 
-		/* cycle through the buffers to find an eligable one */
+		/* cycle through the buffers to find an eligible one */
 		while (bp == NULL || bp->b_flag & BFINVS) {
 			if (bp == NULL)
 				bp = bheadp;

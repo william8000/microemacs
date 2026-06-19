@@ -39,7 +39,7 @@ NOSHARE extern char sres[];
 int vmsfcol(), vmsbcol();
 
 NOSHARE int isansi = 0;		/* has support for ansi color */
-NOSHARE int cfcolor = -1;	/* current forground color */
+NOSHARE int cfcolor = -1;	/* current foreground color */
 NOSHARE int cbcolor = -1;	/* current background color */
 NOSHARE int usedcolor = 0;	/* true if used a color */
 #endif
@@ -80,7 +80,7 @@ NOSHARE TERM	term	= {
 	vmsrev,				/* Set reverse video state	*/
 	vmscres				/* Change screen resolution	*/
 #if	COLOR
-	, vmsfcol,			/* Set forground color		*/
+	, vmsfcol,			/* Set foreground color		*/
 	vmsbcol				/* Set background color		*/
 #endif
 };
@@ -233,7 +233,7 @@ register int n;
 }
 
 /***
- *  vmsfcol  -  Set the forground color
+ *  vmsfcol  -  Set the foreground color
  *
  *  Nothing returned
  ***/

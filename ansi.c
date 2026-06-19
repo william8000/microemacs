@@ -26,7 +26,7 @@
 #define NCOL    80                      /* Edit if you want to.         */
 #endif
 #define	NPAUSE	100			/* # times thru update to pause */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define BEL     0x07                    /* BEL character.               */
 #define ESC     0x1B                    /* ESC character.               */
@@ -47,12 +47,12 @@ static  VOID	ansiparm PP((int n));
 static	VOID	ansifcol PP((int color));
 static	VOID	ansibcol PP((int color));
 
-int	cfcolor = -1;		/* current forground color */
+int	cfcolor = -1;		/* current foreground color */
 int	cbcolor = -1;		/* current background color */
 
 #if	AMIGA
-/* apperently the AMIGA does not follow the ANSI standards as
-   regards to colors....maybe because of the default pallette
+/* apparently the AMIGA does not follow the ANSI standards as
+   regards to colors....maybe because of the default palette
    settings?
 */
 
@@ -190,7 +190,7 @@ CONSTA char *res;
 	return(TRUE);
 }
 
-int spal(dummy)		/* change pallette settings */
+int spal(dummy)		/* change palette settings */
 char *dummy;
 {
 	/* none for now */

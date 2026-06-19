@@ -44,7 +44,7 @@ char *fname;	/* file to check for a lock */
 	status = lock(fname);
 	if (status == ABORT)	/* file is locked, no override */
 		return(ABORT);
-	if (status == FALSE)	/* locked, overriden, dont add to table */
+	if (status == FALSE)	/* locked, overridden, do not add to table */
 		return(TRUE);
 
 	/* we have now locked it, add it to our table */
@@ -56,7 +56,7 @@ char *fname;	/* file to check for a lock */
 		return(ABORT);
 	}
 
-	/* everthing is cool, add it to the table */
+	/* everything is cool, add it to the table */
 	strcpy(lname[numlocks-1], fname);
 	return(TRUE);
 }
@@ -111,7 +111,7 @@ char *fname;	/* file name to lock */
 	/* someone else has it....override? */
 	strcpy(msg, "File in use by ");
 	strcat(msg, locker);
-	strcat(msg, ", overide?");
+	strcat(msg, ", override?");
 	status = mlyesno(msg);		/* ask them */
 	if (status == TRUE)
 		return(FALSE);

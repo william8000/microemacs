@@ -15,7 +15,7 @@
 
 #define NROW    24                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define	NPAUSE	15			/* # times thru update to pause */
 #define BEL     0x07                    /* BEL character.               */
@@ -150,7 +150,7 @@ hp15cres()	/* change screen resolution */
 	return(TRUE);
 }
 
-spal()		/* change pallette register */
+spal()		/* change palette register */
 
 {
 	/*   not here */

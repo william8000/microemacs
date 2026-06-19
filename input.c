@@ -34,7 +34,7 @@ CONSTA char *prompt;
 	mlwrite("%s", buf);
 
 	for (;;) {
-		/* get the responce */
+		/* get the response */
 		c = tgetc();
 
 		if (c == ectoc(abortc))		/* Bail out! */
@@ -624,7 +624,7 @@ int tgetc()
 		if (kbdptr < kbdend)
 			return((int)*kbdptr++);
 
-		/* at the end of last repitition? */
+		/* at the end of last repetition? */
 		if (--kbdrep < 1) {
 			kbdmode = STOP;
 #if	VISMAC == 0
@@ -633,7 +633,7 @@ int tgetc()
 #endif
 		} else {
 
-			/* reset the macro to the begining for the next rep */
+			/* reset the macro to the beginning for the next rep */
 			kbdptr = &kbdm[0];
 			return((int)*kbdptr++);
 		}

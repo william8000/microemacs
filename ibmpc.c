@@ -19,7 +19,7 @@
  
 #define NROW	60			/* Max Screen size.		*/
 #define NCOL	132			/* Edit if you want to.         */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define	NPAUSE	200			/* # times thru update to pause */
 #define BEL     0x07                    /* BEL character.               */
@@ -122,7 +122,7 @@ extern	int	ibmkclose();
 extern	VOID	ibmfcol();
 extern	VOID	ibmbcol();
 
-static int	cfcolor = -1;	/* current forground color */
+static int	cfcolor = -1;	/* current foreground color */
 static int	cbcolor = -1;	/* current background color */
 static int	ctrans[] =	/* ansi to ibm color translation table */
 	{0, 4, 2, 6, 1, 5, 3, 7,
@@ -328,7 +328,7 @@ CONSTA char *res;	/* resolution to change to */
 	return(FALSE);
 }
 
-spal(dummy)	/* reset the pallette registers */
+spal(dummy)	/* reset the palette registers */
 char *dummy;
 {
 	/* nothing here now..... */
@@ -748,7 +748,7 @@ scwrite(row, outstr, forg, bacg)	/* write a line out*/
 
 int row;	/* row of screen to place outstr on */
 char *outstr;	/* string to write out (must be term.t_ncol long) */
-int forg;	/* forground color of string to write */
+int forg;	/* foreground color of string to write */
 int bacg;	/* background color */
 
 {
@@ -814,7 +814,7 @@ int row;	/* row of screen to place outstr on */
 int col;	/* col of screen */
 char *outstr;	/* string to write out */
 int len;	/* length of string */
-int forg;	/* forground color of string to write */
+int forg;	/* foreground color of string to write */
 int bacg;	/* background color */
 
 {

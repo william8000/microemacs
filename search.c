@@ -31,11 +31,11 @@
  *	and added the globals matchline, matchoff, patmatch, and
  *	mlenold.
  *	This gave us the ability to unreplace regular expression searches,
- *	and to put the matched string into an evironment variable.
+ *	and to put the matched string into an environment variable.
  *	SOON TO COME: Meta-replacement characters!
  *
  *	25-apr-87	DML
- *	- cleaned up an unneccessary if/else in forwsearch() and
+ *	- cleaned up an unnecessary if/else in forwsearch() and
  *	  backsearch()
  *	- savematch() failed to malloc room for the terminating byte
  *	  of the match string (stomp...stomp...). It does now. Also
@@ -387,7 +387,7 @@ int	beg_or_end;	/* put point at beginning or end of pattern.*/
 
 		if (amatch(mcpatrn, direct, &curline, &curoff))
 		{
-			/* A SUCCESSFULL MATCH!!!
+			/* A SUCCESSFUL MATCH!!!
 			 * reset the global "." pointers.
 			 */
 			if (beg_or_end == PTEND)	/* at end of string */
@@ -568,7 +568,7 @@ int		*pcwoff;	/* position within current line */
 		mcptr++;
 	}			/* End of mcptr loop.*/
 
-	/* A SUCCESSFULL MATCH!!!
+	/* A SUCCESSFUL MATCH!!!
 	 * Reset the "." pointers.
 	 */
 success:
@@ -652,7 +652,7 @@ int	beg_or_end;	/* put point at beginning or end of pattern.*/
 			}
 		}
 
-		/* A SUCCESSFULL MATCH!!!
+		/* A SUCCESSFUL MATCH!!!
 		 * reset the global "." pointers
 		 */
 		if (beg_or_end == PTEND)	/* at end of string */
@@ -766,7 +766,7 @@ int	*pcuroff, dir, jump;
 
 
 /*
- * setjtable -- Settting up search delta forward and delta backward
+ * setjtable -- Setting up search delta forward and delta backward
  *	tables.  The reverse search string and string lengths are
  *	set here, for table initialization and for substitution
  *	purposes.  The default for any character to jump is the
@@ -880,7 +880,7 @@ int	srch;
 	strcat(tpat, "]<META>: ");
 
 	/* Read a pattern.  Either we get one,
-	 * or we just get the META charater, and use the previous pattern.
+	 * or we just get the META character, and use the previous pattern.
 	 * Then, if it's the search string, make a reversed pattern.
 	 * *Then*, make the meta-pattern, if we are defined that way.
 	 */
@@ -1518,7 +1518,7 @@ litcase:			mcptr->mc_type = LITCHAR;
 	 * structure assignment - your compiler may not like that.
 	 * If the status is not good, nil out the meta-pattern.
 	 * The only way the status would be bad is from the cclmake()
-	 * routine, and the bitmap for that member is guarenteed to be
+	 * routine, and the bitmap for that member is guaranteed to be
 	 * freed.  So we stomp a MCNIL value there, and call mcclear()
 	 * to free any other bitmaps.
 	 */

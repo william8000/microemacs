@@ -227,7 +227,7 @@ int f, n;
 		strcpy(STcmd,line);
 		STargs = NULL;
 	}
-	else {  /* seperate out the args from the command */
+	else {  /* separate out the args from the command */
 		/* resist the temptation to do ptr arithmetic */
 		STcmd = (char *)malloc(strlen(line) + 1);
 		for(i = 0,sptr = &line[0]; sptr != tptr; sptr++,i++)
@@ -399,7 +399,7 @@ int f, n;
 #endif
 
 #if     CPM | DECUSC
-        mlwrite("Not availible under CP/M-86");
+        mlwrite("Not available under CP/M-86");
         return(FALSE);
 #endif
 
@@ -705,7 +705,7 @@ int f, n;
 /*
  * Run a command. The "cmd" is a pointer to a command string, or NULL if you
  * want to run a copy of DCL in the subjob (this is how the standard routine
- * LIB$SPAWN works. You have to do wierd stuff with the terminal on the way in
+ * LIB$SPAWN works. You have to do weird stuff with the terminal on the way in
  * and the way out, because DCL does not want the channel to be in raw mode.
  */
 int sys(cmd, inname, outname)

@@ -689,7 +689,7 @@ int ffgetline()
 		i--;
 #endif
 
-	/* test for any errors that may have occured */
+	/* test for any errors that may have occurred */
         if (c == EOF) {
                 if (ferror(fp)) {
                         mlwrite("File read error");
@@ -715,7 +715,7 @@ int ffgetline()
 
 int fexist(fname)	/* does <fname> exist on disk? */
 
-char *fname;		/* file to check for existance */
+char *fname;		/* file to check for existence */
 
 {
 	FILE *fp;
@@ -998,7 +998,7 @@ int is_arg;
 {
 	register int index;		/* index into various strings */
 	register int point;		/* index into other strings */
-	register int extflag;		/* does the file have an extention? */
+	register int extflag;		/* does the file have an extension? */
 	char fname[NFILEN];		/* file/path for DOS call */
 
 	/* first parse the file path off the file spec */
@@ -1056,7 +1056,7 @@ int exact;
 {
 	register int index;		/* index into various strings */
 	register int point;		/* index into other strings */
-	register int extflag;		/* does the file have an extention? */
+	register int extflag;		/* does the file have an extension? */
 	char fname[NFILEN];		/* file/path for DOS call */
 
 	/* and call for the next file */
@@ -1113,7 +1113,7 @@ int is_arg;
 {
 	register int index;		/* index into various strings */
 	register int point;		/* index into other strings */
-	register int extflag;		/* does the file have an extention? */
+	register int extflag;		/* does the file have an extension? */
 	int lbflag, rbflag;		/* check for left and right brackets */
 	int i;
 	char fspec[NFILEN];		/* local copy of fspec */

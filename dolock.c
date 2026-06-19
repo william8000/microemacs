@@ -1,5 +1,5 @@
 #if	0
-/*	dolock:	MDBS specific Unix 4.2BSD file locking mechinism
+/*	dolock:	MDBS specific Unix 4.2BSD file locking mechanism
 		this is not to be distributed generally		*/
 
 #include	<mdbs.h>

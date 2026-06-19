@@ -14,7 +14,7 @@
 
 #define NROW    25                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
-#define MARGIN  8                       /* size of minimim margin and   */
+#define MARGIN  8                       /* size of minimum margin and   */
 #define SCRSIZ  64                      /* scroll size for extended lines */
 #define NPAUSE  200                     /* # times thru update to pause */
 #define BEL     0x07                    /* BEL character.               */
@@ -48,7 +48,7 @@ extern  int     tiputc();
 extern  VOID    tifcol();
 extern  VOID    tibcol();
 
-int     cfcolor = -1;           /* current forground color */
+int     cfcolor = -1;           /* current foreground color */
 int     cbcolor = -1;           /* current background color */
 int     ctrans[] =              /* ansi to ti color translation table */
         {BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE};
@@ -89,7 +89,7 @@ extern union REGS rg;
 setatt( attr )
 int attr;
 {
-        rg.h.ah = 0x16;         /* set the forground character attribute */
+        rg.h.ah = 0x16;         /* set the foreground character attribute */
         rg.h.bl = attr;
         int86( 0x49, &rg, &rg );
 }

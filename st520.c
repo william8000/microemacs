@@ -27,7 +27,7 @@ compiles into nothing if not a 520ST style device.
 
 #define NROW    25                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define	NPAUSE	25			/* # times thru update to pause */
 #define BIAS    0x20                    /* Origin 0 coordinate bias.    */
@@ -51,8 +51,8 @@ extern	int	st520bcol();
 
 int		cfcolor = -1;		/* current fg (character) color */
 int		cbcolor = -1;		/* current bg color */
-int		oldpal[8];		/* pallette when emacs was invoked */
-int		newpal[8] = {		/* default emacs pallette */
+int		oldpal[8];		/* palette when emacs was invoked */
+int		newpal[8] = {		/* default emacs palette */
 	0x000, 0x700, 0x070, 0x770, 0x007, 0x707, 0x077, 0x777};
 #endif
 
@@ -200,7 +200,7 @@ st520open()
 	
 /* IMPORTANT: it is ABSOLUTELY necessary that the default resolution be the
  *	largest possible so that display will allocate (malloc) the maximum
- *	size for the VIDEO arrray
+ *	size for the VIDEO array
  */
 	STrez = Getrez();
 	switch(STrez) {
@@ -511,7 +511,7 @@ the LATTICE compiler using the virtual VT52 Emulator
 
 #define NROW    40                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define	NPAUSE	300			/* # times thru update to pause */
 #define BIAS    0x20                    /* Origin 0 coordinate bias.    */
@@ -531,7 +531,7 @@ the LATTICE compiler using the virtual VT52 Emulator
 #define	INITMOUS	0	/* initialize the mouse */
 #define	GETREZ		4	/* get current resolution */
 #define	SETSCREEN	5	/* set screen resolution */
-#define	SETPALETTE	6	/* set the color pallette */
+#define	SETPALETTE	6	/* set the color palette */
 #define	SETCOLOR	7	/* set or read a color */
 #define	CURSCONF	21	/* set cursor configuration */
 #define	IKBDWS		25	/* intelligent keyboard send command */
@@ -572,7 +572,7 @@ struct KVT {
 	long joyvec;		/* joystict vector */
 } *ktable;
 
-int (*sysmint)();			/* system mouse interupt handler */
+int (*sysmint)();			/* system mouse interrupt handler */
 
 /* mouse parameter table */
 struct Param {
@@ -691,9 +691,9 @@ int clr;	/* emacs color number to translate */
 		return(mctable[clr]);
 }
 
-VOID stfcol(color)	/* set the forground color */
+VOID stfcol(color)	/* set the foreground color */
 
-int color;	/* color to set forground to */
+int color;	/* color to set foreground to */
 
 {
 	if (currez < 2) {
@@ -723,7 +723,7 @@ VOID stbeep()
         ttflush();
 }
 
-domouse()	/* mouse interupt handler */
+domouse()	/* mouse interrupt handler */
 
 {
 	return((*sysmint)());
@@ -799,7 +799,7 @@ stkclose()	/* close the keyboard (and mouse) */
 {
 	static char resetcmd[] = {0x80, 0x01};	/* keyboard reset command */
 
-	/* restore the mouse interupt routines */
+	/* restore the mouse interrupt routines */
 	xbios(INITMOUS, 2, &mparam, (long)sysmint);
 
 	/* and reset the keyboard controller */
@@ -861,7 +861,7 @@ stgetc()	/* get a char from the keyboard */
 
 {
 	int rval;		/* return value from BIOS call */
-	static int funkey = 0;	/* held fuction key scan code */
+	static int funkey = 0;	/* held function key scan code */
 
 	/* if there is a pending function key, return it */
 	if (funkey) {

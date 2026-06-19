@@ -13,7 +13,7 @@
 #define NROW    16                      /* Screen size.                 */
 #define NCOL    80                      /* Edit if you want to.         */
 #define	NPAUSE	100			/* # times thru update to pause */
-#define	MARGIN	8			/* size of minimim margin and	*/
+#define	MARGIN	8			/* size of minimum margin and	*/
 #define	SCRSIZ	64			/* scroll size for extended lines */
 #define BEL     0x07                    /* BEL character.               */
 #define ESC     0x1B                    /* ESC character.               */
@@ -33,7 +33,7 @@ extern	int	h110kclose();
 extern	VOID	h110fcol();
 extern	VOID	h110bcol();
 
-int	cfcolor = -1;		/* current forground color */
+int	cfcolor = -1;		/* current foreground color */
 int	cbcolor = -1;		/* current background color */
 #endif
 
@@ -159,7 +159,7 @@ h110cres()	/* change screen resolution */
 	return(TRUE);
 }
 
-spal()		/* change pallette register */
+spal()		/* change palette register */
 
 {
 	/*   not here */

@@ -179,7 +179,7 @@ int size;		/* maximum size of token */
 					break;
 			}
 
-			/* set quote mode if qoute found */
+			/* set quote mode if quote found */
 			if (*src == '"')
 				quotef = TRUE;
 
@@ -434,7 +434,7 @@ BUFFER *bp;	/* buffer to execute */
 	WHBLOCK *whtemp;	/* temporary ptr to a WHBLOCK */
 	char *einit;		/* initial value of eline */
 	char *eline;		/* text of line to execute */
-	char tkn[NSTRING];	/* buffer to evaluate an expresion in */
+	char tkn[NSTRING];	/* buffer to evaluate an expression in */
 
 #if	DEBUGM
 	char *sp;			/* temp for building debug string */
@@ -458,7 +458,7 @@ BUFFER *bp;	/* buffer to execute */
 		while (i-- > 0 && (*eline == ' ' || *eline == '\t'))
 			++eline;
 
-		/* if theres nothing here, don't bother */
+		/* if there is nothing here, don't bother */
 		if (i <= 0)
 			goto nxtscan;
 
@@ -828,7 +828,7 @@ eexec:	/* exit the current function */
 static VOID errormesg(mesg, bp, lp)
 
 CONSTA char *mesg;	/* error message to display */
-BUFFER *bp;		/* buffer error occured in */
+BUFFER *bp;		/* buffer error occurred in */
 LINE *lp;		/* line " */
 
 {

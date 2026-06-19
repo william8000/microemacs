@@ -1463,7 +1463,7 @@ static VOID updext()
 	}
 	taboff = lbound = curcol - rcursor;
 
-	/* scan through the line outputing characters to the virtual screen */
+	/* scan through the line outputting characters to the virtual screen */
 	/* once we reach the left edge					*/
 	vtmove(currow, -taboff);	/* start scanning offscreen */
 	lp = curwp->w_dotp;		/* line to output */

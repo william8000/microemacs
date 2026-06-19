@@ -91,7 +91,7 @@ int f, n;
 	register int status;	/* status return */
 	char arg[NSTRING];	/* buffer to hold argument */
 
-	/* get an argument if one doesnt exist */
+	/* get an argument if one does not exist */
 	if (f == FALSE) {
 		if ((status=mlreply("Line to GOTO: ", arg, NSTRING)) != TRUE) {
 			mlwrite("[Aborted]");
@@ -170,7 +170,7 @@ int f, n;
         while (n-- && dlp!=curbp->b_linep)
                 dlp = lforw(dlp);
 
-	/* reseting the current position */
+	/* resetting the current position */
         curwp->w_dotp  = dlp;
         curwp->w_doto  = getgoal(dlp);
         curwp->w_flag |= WFMOVE;
@@ -209,7 +209,7 @@ int f, n;
         while (n-- && lback(dlp)!=curbp->b_linep)
                 dlp = lback(dlp);
 
-	/* reseting the current position */
+	/* resetting the current position */
         curwp->w_dotp  = dlp;
         curwp->w_doto  = getgoal(dlp);
         curwp->w_flag |= WFMOVE;
@@ -259,7 +259,7 @@ int f, n;	/* default Flag & Numeric argument */
 	return(TRUE);
 }
 
-int goeop(f, n)	/* go forword to the end of the current paragraph
+int goeop(f, n)	/* go forward to the end of the current paragraph
 		   here we look for a <NL><NL> or <NL><TAB> or <NL><SPACE>
 		   combination to delimit the beginning of a paragraph	*/
 
@@ -281,7 +281,7 @@ int f, n;	/* default Flag & Numeric argument */
 		if (suc)	/* of next line if not at EOF */
 			curwp->w_dotp = lforw(curwp->w_dotp);
 
-		/* and scan forword until we hit a <NL><NL> or <NL><TAB>
+		/* and scan forward until we hit a <NL><NL> or <NL><TAB>
 		   or a <NL><SPACE>					*/
 		while (curwp->w_dotp != curbp->b_linep) {
 			if (llength(curwp->w_dotp) != 0 &&
@@ -433,7 +433,7 @@ int f, n;
 
 /*
  * Swap the values of "." and "mark" in the current window. This is pretty
- * easy, bacause all of the hard work gets done by the standard routine
+ * easy, because all of the hard work gets done by the standard routine
  * that moves the mark about. The only possible error is "no mark". Bound to
  * "C-X C-X".
  */
@@ -654,7 +654,7 @@ int f, n;
 	return(s);
 }
 
-/* null commnad.  does nothing */
+/* null command.  does nothing */
 int nullcmd(f, n)
 int f, n;
 {
