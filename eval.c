@@ -302,7 +302,7 @@ CONSTA char *vname;		/* name of user variable to fetch */
 	if (vnum == MAXVARS)
 		return(errorm);
 
-	return(uv[vnum].u_value);
+	return(fixnull(uv[vnum].u_value));
 }
 
 /*	getwlist:	place in a buffer a list of characters
@@ -581,9 +581,6 @@ int n;		/* numeric arg (can override prompted value) */
 		bytecopy(&outline[strlen(outline)], value, NSTRING-NVSIZE-20);
 		strcat(outline, ")))");
 
-		/* expand '%' to "%%" so mlwrite won't bitch */
-		makelit(outline, NSTRING);
-
 		/* write out the debug line */
 		mlforce(outline);
 		update(TRUE);
@@ -648,7 +645,7 @@ fvar:	vtype = -1;
 			if (strcmp(&var[1], "ind") == 0) {
 				/* grab token, and eval it */
 				execstr = token(execstr, var, size);
-				bytecopy(var, fixnull(getval(var,buf)), size);
+				bytecopy(var, fixnull(getval(var,buf)), size - 1);
 				goto fvar;
 			}
 			break;
@@ -759,13 +756,13 @@ CONSTA char *value;	/* value to set to */
 		case EVTARGET:	curgoal = asc_int(value);
 				thisflag = saveflag;
 				break;
-		case EVSEARCH:	strcpy(pat, value);
+		case EVSEARCH:	bytecopy(pat, value, NPAT-1);
 				setjtable();
 #if	MAGIC
 				mcclear();
 #endif
 				break;
-		case EVREPLACE:	strcpy(rpat, value);
+		case EVREPLACE:	bytecopy(rpat, value, NPAT-1);
 				break;
 		case EVMATCH:	break;
 		case EVKILL:	break;
@@ -1014,10 +1011,11 @@ char buf[NSTRING];	/* string buffer for some returns */
 		case TKNUL:	return("");
 
 		case TKARG:	/* interactive argument */
-				strcpy(tok, getval(&tok[1],tmpbuf));
+				bytecopy(tmpbuf, getval(&tok[1],tmpbuf),
+					NSTRING-1);
 				distmp = discmd;	/* echo it always! */
 				discmd = TRUE;
-				status = getstring(tok,
+				status = getstring(tmpbuf,
 					   buf, NSTRING, ctoec('\n'));
 				discmd = distmp;
 				if (status == ABORT)
@@ -1027,8 +1025,9 @@ char buf[NSTRING];	/* string buffer for some returns */
 		case TKBUF:	/* buffer contents fetch */
 
 				/* grab the right buffer */
-				strcpy(tok, getval(&tok[1],tmpbuf));
-				bp = bfind(tok, FALSE, 0);
+				bytecopy(tmpbuf, getval(&tok[1],tmpbuf),
+					NSTRING-1);
+				bp = bfind(tmpbuf, FALSE, 0);
 				if (bp == NULL)
 					return(errorm);
 		
@@ -1277,10 +1276,8 @@ int n;		/* numeric arg (can override prompted value) */
 	strcat(outline, " = ");
 
 	/* and lastly the current value */
-	strcat(outline, fixnull(getval(var,buf)));
-
-	/* expand '%' to "%%" so mlwrite won't bitch */
-	makelit(outline, NSTRING);
+	bytecopy(&outline[strlen(outline)], fixnull(getval(var,buf)),
+		NSTRING - 1 - (int) strlen(outline));
 
 	/* write out the result */
 	mlforce(outline);
@@ -1375,7 +1372,7 @@ CONSTA char *mstring;
 
 		/* add in the value */
 		bytecopy(&outseq[strlen(outseq)],
-				uv[uindex].u_value, NSTRING-1);
+				fixnull(uv[uindex].u_value), NSTRING-1);
 		strcat(outseq, "\n");
 
 		/* and add it as a line into the buffer */

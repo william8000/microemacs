@@ -211,7 +211,6 @@ extern int storeproc PP((int f, int n));	/* store names procedure */
 #endif
 extern int execproc PP((int f, int n));		/* execute procedure */
 extern int execbuf PP((int f, int n));		/* exec commands from a buffer	*/
-extern VOID makelit PP((char *s, int len));
 extern int execfile PP((int f, int n));		/* exec commands from a file	*/
 extern int dofile PP((CONSTA char *name));
 extern int cbuf1 PP((int f, int n));		/* execute numbered comd buffer */

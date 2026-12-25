@@ -359,7 +359,7 @@ int	recover;	/* recover an autosaved file */
         if ((s=bclear(bp)) != TRUE)             /* Might be old.        */
                 return (s);
         bp->b_flag &= ~(BFINVS|BFCHG);
-	if (bp->b_fname != fname) strcpy(bp->b_fname, fname);
+	if (bp->b_fname != fname) bytecopy(bp->b_fname, fname, NFILEN-1);
 
 	/* let a user macro get hold of things...if he wants */
 	execute(FUNC|'R', HOOK, 1);

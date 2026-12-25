@@ -1139,9 +1139,12 @@ char    *argv[];
 	if (firstfile == FALSE) {
 		swbuffer(firstbp);
 		curbp->b_mode |= gmode;
-		zotbuf(bp);
-	} else
+		if (bp != NULL) zotbuf(bp);
+	} else {
+		/* a startup macro may have renamed "main" */
+		if (bp == NULL) bp = curbp;
 		bp->b_mode |= gmode;
+	}
 
 #if	MENUS
 	if (menuflag) menuinit();

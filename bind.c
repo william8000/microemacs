@@ -506,6 +506,7 @@ int hflag;	/* Look in the HOME environment variable first? */
 	register char *path;	/* environmental PATH variable */
 	register char *sp;	/* pointer into path spec */
 	register int i;		/* index */
+	int namelen;		/* length of fname */
 	static char FAR fspec[NSTRING];	/* full path spec to search */
 
 	if (fname == NULL || *fname == '\0' || strcmp(fname, "-") == 0) {
@@ -518,11 +519,14 @@ int hflag;	/* Look in the HOME environment variable first? */
 		return(fname);
 	}
 
+	/* skip any path below that would not fit in fspec */
+	namelen = (int) strlen(fname);
+
 #if	ENVFUNC
 
 	if (hflag) {
 		home = getenv("HOME");
-		if (home != NULL) {
+		if (home != NULL && (int) strlen(home) + namelen < NSTRING-1) {
 			/* build home dir file spec */
 			strcpy(fspec, home);
 #if	VMS
@@ -552,8 +556,15 @@ int hflag;	/* Look in the HOME environment variable first? */
 
 			/* build next possible file spec */
 			sp = fspec;
-			while (*path && (*path != PATHCHR))
-				*sp++ = *path++;
+			while (*path && (*path != PATHCHR)) {
+				if (sp < &fspec[NSTRING-1]) *sp++ = *path;
+				++path;
+			}
+			if ((int) (sp - fspec) + namelen >= NSTRING-1) {
+				if (*path == PATHCHR)
+					++path;
+				continue;
+			}
 #if	VMS
 #else
 #if	MSDOS
@@ -578,6 +589,8 @@ int hflag;	/* Look in the HOME environment variable first? */
 
 	/* look it up via the old table method */
 	for (i=2; i < NPNAMES; i++) {
+		if ((int) strlen(pathname[i]) + namelen >= NSTRING)
+			continue;
 		strcpy(fspec, pathname[i]);
 		strcat(fspec, fname);
 

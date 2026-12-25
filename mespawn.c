@@ -352,7 +352,7 @@ int f, n;
         register int    s;	/* return status from CLI */
 	register WINDOW *wp;	/* pointer to new window */
 	register BUFFER *bp;	/* pointer to buffer to zot */
-        char	line[NLINE];	/* command line send to shell */
+        char	line[NLINE + NSTRING];	/* command line plus redirection */
 
 #if     V7 | USG | BSD
         int i;
@@ -521,7 +521,7 @@ CONSTA char *prompt;
         register int    s;	/* return status from CLI */
 	register BUFFER *bp;	/* pointer to buffer to zot */
 	register WINDOW *wp;	/* pointer to new window */
-        char line[NLINE];	/* command line send to shell */
+        char line[NLINE + 32];	/* command line plus redirection */
 	char tmpnam[NFILEN];	/* place to store real file name */
 
 #if     V7 | USG | BSD

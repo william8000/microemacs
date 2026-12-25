@@ -155,7 +155,6 @@ static int tcapopen()
         char *t, *p;
         char tcbuf[1024];
         char *tv_stype;
-        char err_str[72];
 	char *IS;
 	int n;
 	/* char *temp; */
@@ -177,8 +176,7 @@ static int tcapopen()
 #endif
         	)
         {
-                sprintf(err_str, "Unknown terminal type %s!", tv_stype);
-                puts(err_str);
+                printf("Unknown terminal type %s!\n", tv_stype);
                 exit(1);
         }
 
@@ -230,6 +228,9 @@ static int tcapopen()
 	term.t_ncol = (short) n;
 
 	getwinsize(&term.t_ncol, &term.t_nrow);
+
+	/* the display needs a mode line and a message line */
+	if (term.t_nrow < 1) term.t_nrow = 1;
 
 #if 0	/* DEBUG */
 	fprintf(stderr, "tcopen, COLUMNS %s co %d winsiz %d\n", getenv("COLUMNS"), tgetnum("co"), term.t_ncol);

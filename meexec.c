@@ -107,8 +107,7 @@ char *cline;	/* command line to execute */
 	/* process leadin argument */
 	if (gettyp(tkn) != TKCMD) {
 		f = TRUE;
-		strcpy(tkn, getval(tkn,buf));
-		n = asc_int(tkn);
+		n = asc_int(getval(tkn,buf));
 
 		/* and now get the command to execute */
 		if ((status = macarg(tkn)) != TRUE) {
@@ -235,10 +234,7 @@ int terminator;		/* terminating char to be used on interactive fetch */
 	if ((sp = getval(buffer,buf)) == NULL) return(FALSE);
 	if (buffer != sp) {
 		/* buffer and sp might overlap so do not use memcpy */
-		while (*sp != '\0') {
-			*buffer++ = *sp++;
-		}
-		*buffer = '\0';
+		bytecopy(buffer, sp, size - 1);
 	}
 	return(TRUE);
 }
@@ -436,11 +432,6 @@ BUFFER *bp;	/* buffer to execute */
 	char *eline;		/* text of line to execute */
 	char tkn[NSTRING];	/* buffer to evaluate an expression in */
 
-#if	DEBUGM
-	char *sp;			/* temp for building debug string */
-	register char *ep;	/* ptr to end of outline */
-#endif
-
 	/* clear IF level flags/while ptr */
 	execlevel = 0;
 	whlist = NULL;
@@ -566,26 +557,9 @@ nxtscan:	/* on to the next line */
 			strcat(outline, ":");
 
 			/* and lastly the line */
-			strcat(outline, eline);
+			bytecopy(&outline[strlen(outline)], eline,
+				NSTRING - 4 - (int) strlen(outline));
 			strcat(outline, ">>>");
-	
-			/* change all '%' to ':' so mlwrite won't expect arguments */
-			sp = outline;
-			while (*sp)
-			    if (*sp++ == '%') {
-				/* advance to the end */
-				ep = --sp;
-				while (*ep++)
-					;
-				/* null terminate the string one out */
-				*(ep + 1) = 0;
-				/* copy backwards */
-				while(ep-- > sp)
-					*(ep + 1) = *ep;
-
-				/* and advance sp past the new % */
-				sp += 2;					
-			    }
 	
 			/* write out the debug line */
 			mlforce(outline);
@@ -841,34 +815,6 @@ LINE *lp;		/* line " */
 	strcat(buf, "> at line ");
 	strcat(buf, int_asc(getlinenum(bp, lp)));
 	mlforce(buf);
-}
-
-VOID makelit(s, len)	/* expand all "%" to "%%" */
-char *s;
-int len;
-{
-	register char *sp;	/* temp for expanding string */
-	register char *ep;	/* ptr to end of string to expand */
-	int templen;
-
-	sp = s;
-	len -= 2;
-	while(*sp && len-- > 0)
-		if (*sp++ == '%') {
-			/* advance to the end */
-			ep = --sp;
-			templen = len+1;
-			while(*ep++ != '\0' && templen-- >= 0) ;
-			/* null terminate the string one out */
-			*(ep+1) = '\0';
-			/* copy backwards */
-			while(ep-- > sp)
-				*(ep+1) = *ep;
-			/* and advance sp past the new % */
-			sp += 2;
-			--len;
-		}
-	*sp = '\0';
 }
 
 static VOID freewhile(wp)	/* free a list of while block pointers */

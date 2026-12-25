@@ -1496,9 +1496,6 @@ int f, n;	/* arguments ignored */
 	if ((status = mlreply("Message to write: ", buf, NPAT - 1)) != TRUE)
 		return(status);
 
-	/* expand all '%' to "%%" so mlwrite won't expect arguments */
-	makelit(buf, NPAT);
-
 	/* write the message out */
 	mlforce(buf);
 	return(TRUE);
